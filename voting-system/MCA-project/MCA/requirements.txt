@@ -1,0 +1,5 @@
+Django==5.1.1
+# djangorestframework==3.20.0   # agar REST API use kar rahe ho
+pytz==2025.7
+sqlparse==1.0.5
+asgiref==3.9.2

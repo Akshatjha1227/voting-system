@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-header text-center bg-primary text-white">
+                    <h4>My Profile</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <h5 class="text-center mb-3">
+                        👤 {{ student.name }}
+                    </h5>
+
+                    <table class="table">
+                        <tr>
+                            <th>Email :</th>
+                            <td>{{ student.email }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Department :</th>
+                            <td>{{ student.department }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Scholar No :</th>
+                            <td>{{ student.scholer }}</td>
+                        </tr>
+                    </table>
+
+                    <div class="text-center mt-3">
+                        
+                        <a href="logout" class="btn btn-danger btn-sm">
+                            Logout
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

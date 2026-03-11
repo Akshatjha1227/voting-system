@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | College Voting System{% endblock %}
+
+{% block content %}
+
+<div class="main-content">
+    <div class="container">
+      
+      <h2 class="mb-4 text-center text-primary">Vote for Your Department Candidate</h2>
+
+      <div class="row">
+
+        {% for c in candidates %}
+        <div class="col-md-3 mb-4">
+          <div class="card text-center">
+
+            <!-- IMAGE DISPLAY -->
+            <img src="{{ c.image.url }}" 
+                 class="card-img-top"
+                 alt="{{ c.name }}"
+                 style="height:200px;object-fit:cover;border-top-left-radius:15px;border-top-right-radius:15px;">
+
+            <div class="card-body">
+              <h5 class="card-title">{{ c.name }}</h5>
+              <p class="text-muted">{{ c.department }}</p>
+
+              <button class="vote-btn" style="color: green; color: white;"> <a href="{% url 'vote' c.id %}" class="vote-btn">
+    Vote
+</a>
+ Vote</button>
+            </div>
+
+          </div>
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+</div>
+
+{% endblock %}

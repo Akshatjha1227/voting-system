@@ -1,0 +1,48 @@
+{% extends "master.html" %}
+{% block content %}
+  
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <h1>Empowering Students to Choose Their Leaders</h1>
+    <p>Vote securely and transparently with our digital college election system.</p>
+    <a href="{% url "register" %}" class="btn btn-main">Get Started</a>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container text-center">
+      <h2 class="mb-5 fw-bold">Why Choose Online Voting?</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card feature-card p-4">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">🕒 Fast & Easy</h5>
+              <p class="card-text">Vote in just a few clicks — no queues, no waiting.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card feature-card p-4">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">🔒 Secure & Reliable</h5>
+              <p class="card-text">Your vote is encrypted and counted with full integrity.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card feature-card p-4">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">🌐 Transparent Results</h5>
+              <p class="card-text">Admins can publish verified, real-time election results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  {% endblock content %}
+

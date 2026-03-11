@@ -1,0 +1,72 @@
+{% extends "master.html" %}
+{% block title %}Login | College Voting System{% endblock %}
+
+{% block content %}
+
+<style>
+  .login-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+    color: #000;
+  }
+
+  .btn-login {
+    background-color: #004e92;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .btn-login:hover {
+    background-color: #0066cc;
+    transform: translateY(-2px);
+  }
+</style>
+
+<div class="container d-flex justify-content-center">
+  <div class="login-card mt-5 mb-5">
+
+    <h3 class="text-center">🗳️ College Voting Login</h3>
+    <p class="text-center text-muted mb-4">Login with your registered email and password</p>
+
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email Address</label>
+        <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" class="form-control" name="password" placeholder="Enter your password" required minlength="6">
+      </div>
+
+      <button type="submit" class="btn btn-login w-100 mt-2">Login</button>
+
+      <div class="text-center mt-3 text-small">
+        <p>Don't have an account?  
+          <a href="{% url 'register' %}" class="text-primary">Register</a>
+        </p>
+        <p>
+          <a href="#" class="text-secondary">Forgot Password?</a>
+        </p>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock content %}
